@@ -104,8 +104,8 @@
       <button id="sidebarVehicleBtn" class="w-full text-left p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/80 border border-slate-700/60 transition flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Veículo Ativo</div>
-          <div id="sidebarVehicleName" class="text-sm font-bold text-white truncate mt-0.5">VW Jetta 2.0 TSI</div>
-          <div id="sidebarVehicleSub" class="text-[11px] text-slate-400 font-mono truncate">2019 • CAN 11/500</div>
+          <div id="sidebarVehicleName" class="text-sm font-bold text-white truncate mt-0.5">Nenhum veículo</div>
+          <div id="sidebarVehicleSub" class="text-[11px] text-slate-400 font-mono truncate">Toque para cadastrar</div>
         </div>
         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
       </button>
@@ -168,18 +168,21 @@
   <div class="flex-1 flex flex-col min-w-0">
     <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/80 px-4 lg:px-6 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 lg:hidden">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
+      <button id="mobileGarageBtn" class="flex items-center gap-2.5 lg:hidden text-left active:opacity-80 transition">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shrink-0">
           <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="font-extrabold text-xs leading-none flex items-center gap-1">
             <span>OBD Personal</span>
             <span class="text-[9px] px-1 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold">UTILITY</span>
           </div>
-          <div id="mobileVehicleName" class="text-[11px] text-slate-400 truncate max-w-[140px]">VW Jetta 2.0 TSI</div>
+          <div class="flex items-center gap-1 mt-0.5">
+            <span id="mobileVehicleName" class="text-[11px] text-cyan-300 truncate max-w-[130px]">Selecionar veículo</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-cyan-400 shrink-0"></i>
+          </div>
         </div>
-      </div>
+      </button>
 
       <div class="hidden lg:block">
         <h1 id="pageTitle" class="text-lg font-bold text-white">Painel Principal</h1>
@@ -225,8 +228,14 @@
               </div>
 
               <div>
-                <h2 id="homeVehicleTitle" class="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">VW Jetta 2.0 TSI (2019)</h2>
-                <p id="homeVehicleMeta" class="text-sm text-slate-400 font-mono mt-1">VIN: 3VW2B7AJ9KM184920 • ISO 15765-4 (CAN 11-bit 500k)</p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 id="homeVehicleTitle" class="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">Nenhum veículo conectado</h2>
+                  <button id="homeGarageBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-cyan-300 transition">
+                    <i data-lucide="car" class="w-3.5 h-3.5"></i>
+                    <span>Garagem / Trocar</span>
+                  </button>
+                </div>
+                <p id="homeVehicleMeta" class="text-sm text-slate-400 font-mono mt-1">Conecte via OBD2 para ler o VIN ou cadastre seu carro na Garagem</p>
               </div>
 
               <!-- Quick Adapter Mode Switcher -->
@@ -249,15 +258,15 @@
               <div class="grid grid-cols-3 gap-3 pt-1">
                 <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
                   <div class="text-[11px] text-slate-400">Saúde Geral</div>
-                  <div id="homeHealthScore" class="text-xl font-extrabold text-amber-400 mt-0.5">82%</div>
+                  <div id="homeHealthScore" class="text-xl font-extrabold text-slate-500 mt-0.5">--</div>
                 </div>
                 <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
                   <div class="text-[11px] text-slate-400">Falhas (DTC)</div>
-                  <div id="homeDtcCount" class="text-xl font-extrabold text-red-400 mt-0.5">3</div>
+                  <div id="homeDtcCount" class="text-xl font-extrabold text-slate-500 mt-0.5">--</div>
                 </div>
                 <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
                   <div class="text-[11px] text-slate-400">ECUs Ativas</div>
-                  <div id="homeEcuCount" class="text-xl font-extrabold text-cyan-400 mt-0.5">8</div>
+                  <div id="homeEcuCount" class="text-xl font-extrabold text-slate-500 mt-0.5">--</div>
                 </div>
               </div>
             </div>
@@ -1186,9 +1195,9 @@
       bleWriteChar: null,
       bleNotifyChar: null,
       bleResponseBuffer: '',
-      vehicles: [...DEFAULT_VEHICLES],
-      activeVehicleId: 'veh-1',
-      ecus: JSON.parse(JSON.stringify(INITIAL_ECUS)),
+      vehicles: [],
+      activeVehicleId: null,
+      ecus: [],
       ecuFilter: 'ALL',
       codingFilter: 'ALL',
       unlockedMods: {},
@@ -1223,16 +1232,18 @@
       pendingAction: null,
     };
 
-    // Load saved vehicles safely
+    // Load saved user vehicles safely (starts clean with zero fake cars)
     try {
-      const savedVeh = localStorage.getItem('obdocker_vehicles');
+      const savedVeh = localStorage.getItem('obd_personal_vehicles_v2');
       if (savedVeh) {
         const parsed = JSON.parse(savedVeh);
-        if (Array.isArray(parsed) && parsed.length > 0) state.vehicles = parsed;
+        if (Array.isArray(parsed)) state.vehicles = parsed;
       }
-      const savedActive = localStorage.getItem('obdocker_active_veh');
+      const savedActive = localStorage.getItem('obd_personal_active_veh_v2');
       if (savedActive && state.vehicles.some((v) => v.id === savedActive)) {
         state.activeVehicleId = savedActive;
+      } else if (state.vehicles.length > 0) {
+        state.activeVehicleId = state.vehicles[0].id;
       }
       const savedMods = localStorage.getItem('obd_personal_mods');
       if (savedMods) {
@@ -1243,8 +1254,8 @@
 
     function saveGarage() {
       try {
-        localStorage.setItem('obdocker_vehicles', JSON.stringify(state.vehicles));
-        localStorage.setItem('obdocker_active_veh', state.activeVehicleId);
+        localStorage.setItem('obd_personal_vehicles_v2', JSON.stringify(state.vehicles));
+        localStorage.setItem('obd_personal_active_veh_v2', state.activeVehicleId || '');
       } catch (_) {}
     }
 
@@ -1255,7 +1266,55 @@
     }
 
     function getActiveVehicle() {
-      return state.vehicles.find((v) => v.id === state.activeVehicleId) || state.vehicles[0];
+      return state.vehicles.find((v) => v.id === state.activeVehicleId) || null;
+    }
+
+    const WMI_BRANDS = {
+      '9BW': 'Volkswagen', '3VW': 'Volkswagen', 'WVW': 'Volkswagen', '8AW': 'Volkswagen',
+      '9BG': 'Chevrolet', '8AG': 'Chevrolet', '1G1': 'Chevrolet',
+      '9BD': 'Fiat', '988': 'Fiat', '8AP': 'Fiat', 'ZFA': 'Fiat',
+      '9BR': 'Toyota', '8AJ': 'Toyota', 'JT': 'Toyota',
+      '93H': 'Honda', '1HG': 'Honda', 'JHM': 'Honda',
+      '9BF': 'Ford', '8AF': 'Ford', '1FA': 'Ford',
+      '9BH': 'Hyundai', 'KMH': 'Hyundai', 'KNA': 'Kia',
+      '93Y': 'Renault', '8A1': 'Renault', 'VF1': 'Renault',
+      '936': 'Peugeot', '8AD': 'Peugeot', 'VF3': 'Peugeot',
+      '935': 'Citroën', '8BC': 'Citroën', 'VF7': 'Citroën',
+      '94D': 'Nissan', '3N1': 'Nissan', 'JN1': 'Nissan',
+      '98M': 'BMW', 'WBA': 'BMW', 'WDB': 'Mercedes-Benz', 'WAU': 'Audi', '93U': 'Audi',
+      '95P': 'Caoa Chery', '98R': 'Jeep', '1C4': 'Jeep', '93X': 'Mitsubishi',
+    };
+
+    function detectBrandFromVin(vin) {
+      if (!vin || vin.length < 3) return 'Veículo OBD2';
+      const w3 = vin.slice(0, 3).toUpperCase();
+      const w2 = vin.slice(0, 2).toUpperCase();
+      return WMI_BRANDS[w3] || WMI_BRANDS[w2] || 'Veículo OBD2';
+    }
+
+    function applyDetectedVin(vin) {
+      if (!vin || vin.length < 11) return;
+      const cleanVin = vin.replace(/[^A-HJ-NPR-Z0-9]/gi, '').toUpperCase().slice(0, 17);
+      if (cleanVin.length < 11) return;
+      let existing = state.vehicles.find((v) => v.vin === cleanVin);
+      if (!existing) {
+        const brand = detectBrandFromVin(cleanVin);
+        existing = {
+          id: 'veh-vin-' + Date.now(),
+          make: brand,
+          model: 'Detectado via OBD2',
+          year: new Date().getFullYear(),
+          fuel: 'Automático',
+          vin: cleanVin,
+          protocol: 'OBD-II BLE',
+        };
+        state.vehicles.unshift(existing);
+      }
+      state.activeVehicleId = existing.id;
+      saveGarage();
+      renderGarage();
+      renderCodingMods();
+      showToast(`Chassi (VIN) lido da ECU: ${cleanVin}`, 'success');
     }
 
     // ==================== TOAST ====================
@@ -1350,6 +1409,24 @@
         state.telemetry.voltage = parseFloat(vMatch[1]);
         renderTelemetryUI();
         return;
+      }
+
+      // VIN (Mode 09 PID 02 -> 49 02 ...)
+      if (clean.includes('49 02')) {
+        const hexPairs = clean.split(' ').filter((b) => /^[0-9A-F]{2}$/.test(b));
+        const start = hexPairs.indexOf('49');
+        if (start !== -1) {
+          let ascii = '';
+          for (let i = start + 2; i < hexPairs.length; i++) {
+            const code = parseInt(hexPairs[i], 16);
+            if (code >= 48 && code <= 90) ascii += String.fromCharCode(code);
+          }
+          const vinMatch = ascii.match(/[A-HJ-NPR-Z0-9]{17}/);
+          if (vinMatch) {
+            applyDetectedVin(vinMatch[0]);
+            return;
+          }
+        }
       }
 
       const bytes = clean.split(' ').filter((b) => /^[0-9A-F]{2}$/.test(b));
@@ -1488,7 +1565,8 @@
         await sendBleCommand('ATL0'); await delay(180);
         await sendBleCommand('ATS1'); await delay(180);
         await sendBleCommand(proto); await delay(220);
-        await sendBleCommand('ATRV');
+        await sendBleCommand('ATRV'); await delay(220);
+        await sendBleCommand('0902');
         showToast(`Conectado via Bluetooth BLE: ${device.name || 'ELM327'}`, 'success');
       } catch (err) {
         if (err && err.name === 'NotFoundError') {
@@ -1513,10 +1591,28 @@
       state.connected = true;
       state.connectionType = type;
       state.adapterName = name;
+      if (type === 'sim' || type === 'wifi') {
+        if (state.ecus.length === 0) {
+          state.ecus = JSON.parse(JSON.stringify(INITIAL_ECUS));
+        }
+        if (!getActiveVehicle()) {
+          const demoCar = { ...DEFAULT_VEHICLES[0], model: DEFAULT_VEHICLES[0].model + ' (Simulador)' };
+          state.vehicles.unshift(demoCar);
+          state.activeVehicleId = demoCar.id;
+        }
+      } else if (type === 'ble') {
+        state.ecus = [
+          { id: 'ECM', name: 'ECM — Módulo do Motor (Real)', address: '7E0', status: 'ok', dtcs: [] },
+        ];
+      }
+      renderGarage();
+      renderEcus();
+      renderImReadiness();
       startLiveLoop();
       updateConnectionUI();
+      const veh = getActiveVehicle();
       appendTerminalLine(`>>> Conectado: ${name} (${type.toUpperCase()})`, 'sys');
-      appendTerminalLine(`ELM327 v2.3 • Protocolo: ${getActiveVehicle().protocol}`, 'resp');
+      appendTerminalLine(`ELM327 • Protocolo: ${veh ? veh.protocol : 'Automático (ATSP0)'}`, 'resp');
     }
 
     function disconnectAdapter(notify = true) {
@@ -1773,14 +1869,15 @@
     }
 
     function renderEcus() {
+      const hasEcus = state.ecus.length > 0;
       const totalDtcs = countTotalDtcs();
       const health = Math.max(45, 100 - totalDtcs * 6);
 
-      document.getElementById('homeDtcCount').textContent = String(totalDtcs);
-      document.getElementById('homeDtcCount').className = `text-xl font-extrabold mt-0.5 ${totalDtcs > 0 ? 'text-red-400' : 'text-emerald-400'}`;
-      document.getElementById('homeHealthScore').textContent = `${health}%`;
-      document.getElementById('homeHealthScore').className = `text-xl font-extrabold mt-0.5 ${health >= 95 ? 'text-emerald-400' : health >= 80 ? 'text-amber-400' : 'text-red-400'}`;
-      document.getElementById('homeEcuCount').textContent = String(state.ecus.length);
+      document.getElementById('homeDtcCount').textContent = hasEcus ? String(totalDtcs) : '--';
+      document.getElementById('homeDtcCount').className = `text-xl font-extrabold mt-0.5 ${!hasEcus ? 'text-slate-500' : totalDtcs > 0 ? 'text-red-400' : 'text-emerald-400'}`;
+      document.getElementById('homeHealthScore').textContent = hasEcus ? `${health}%` : '--';
+      document.getElementById('homeHealthScore').className = `text-xl font-extrabold mt-0.5 ${!hasEcus ? 'text-slate-500' : health >= 95 ? 'text-emerald-400' : health >= 80 ? 'text-amber-400' : 'text-red-400'}`;
+      document.getElementById('homeEcuCount').textContent = hasEcus ? String(state.ecus.length) : '--';
 
       const navBadge = document.getElementById('navDtcBadge');
       navBadge.textContent = String(totalDtcs);
@@ -1789,7 +1886,10 @@
         : 'ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
 
       const mil = document.getElementById('milBadge');
-      if (totalDtcs > 0) {
+      if (!hasEcus) {
+        mil.textContent = 'AGUARDANDO SCAN';
+        mil.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+      } else if (totalDtcs > 0) {
         mil.textContent = `MIL ACESA (${totalDtcs} DTC)`;
         mil.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
       } else {
@@ -1805,6 +1905,10 @@
       });
 
       const grid = document.getElementById('ecuListGrid');
+      if (!hasEcus) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-2"><div class="text-sm font-bold text-white">Nenhum módulo escaneado ainda</div><p class="text-xs text-slate-400">Conecte um adaptador OBD2 Bluetooth ou clique em <strong>Escanear Todos os Módulos</strong> para iniciar.</p></div>`;
+        return;
+      }
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-slate-400">Nenhum módulo corresponde ao filtro selecionado.</div>`;
         return;
@@ -2242,7 +2346,7 @@
 
       // Simulator responses
       const t = state.telemetry;
-      const veh = getActiveVehicle();
+      const veh = getActiveVehicle() || { protocol: 'ISO 15765-4 (CAN 11/500)', vin: 'SEM-VIN-CADASTRADO' };
       let resp = 'NO DATA';
       if (cmd === 'ATZ') resp = 'ELM327 v2.3 (OBD Personal Utility)';
       else if (cmd === 'ATI') resp = 'ELM327 v2.3';
@@ -2279,11 +2383,32 @@
     // ==================== GARAGE ====================
     function renderGarage() {
       const active = getActiveVehicle();
-      document.getElementById('sidebarVehicleName').textContent = `${active.make} ${active.model}`;
-      document.getElementById('sidebarVehicleSub').textContent = `${active.year} • ${active.protocol.split(' ')[0]}`;
-      document.getElementById('mobileVehicleName').textContent = `${active.make} ${active.model}`;
-      document.getElementById('homeVehicleTitle').textContent = `${active.make} ${active.model} (${active.year})`;
-      document.getElementById('homeVehicleMeta').textContent = `VIN: ${active.vin} • ${active.protocol}`;
+      if (active) {
+        document.getElementById('sidebarVehicleName').textContent = `${active.make} ${active.model}`;
+        document.getElementById('sidebarVehicleSub').textContent = `${active.year} • ${active.protocol.split(' ')[0]}`;
+        document.getElementById('mobileVehicleName').textContent = `${active.make} ${active.model}`;
+        document.getElementById('homeVehicleTitle').textContent = `${active.make} ${active.model} (${active.year})`;
+        document.getElementById('homeVehicleMeta').textContent = `VIN: ${active.vin} • ${active.protocol}`;
+      } else {
+        document.getElementById('sidebarVehicleName').textContent = 'Nenhum veículo';
+        document.getElementById('sidebarVehicleSub').textContent = 'Toque para cadastrar';
+        document.getElementById('mobileVehicleName').textContent = 'Selecionar veículo';
+        document.getElementById('homeVehicleTitle').textContent = 'Nenhum veículo conectado';
+        document.getElementById('homeVehicleMeta').textContent = 'Conecte via OBD2 para ler o VIN ou cadastre seu carro na Garagem';
+      }
+
+      if (state.vehicles.length === 0) {
+        document.getElementById('garageGrid').innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center mx-auto">
+              <i data-lucide="car" class="w-6 h-6 text-cyan-400"></i>
+            </div>
+            <div class="text-sm font-bold text-white">Sua garagem está vazia</div>
+            <p class="text-xs text-slate-400 max-w-sm mx-auto">Clique em <strong>Adicionar Veículo</strong> acima para cadastrar o seu carro, ou conecte o adaptador OBD2 para leitura automática do Chassi (VIN).</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
 
       document.getElementById('garageGrid').innerHTML = state.vehicles
         .map((v) => {
@@ -2299,9 +2424,9 @@
                   <div class="text-xs text-slate-400 mt-0.5">${v.year} • ${v.fuel}</div>
                   <div class="text-[11px] font-mono text-slate-500 mt-1">VIN: ${v.vin}</div>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-                  <i data-lucide="car" class="w-5 h-5 ${isCurrent ? 'text-cyan-400' : 'text-slate-500'}"></i>
-                </div>
+                <button data-delete-veh="${v.id}" title="Remover veículo" class="delete-veh-btn p-2 rounded-lg bg-slate-900 hover:bg-red-500/20 border border-slate-800 hover:border-red-500/40 text-slate-400 hover:text-red-300 transition shrink-0">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
                 <span class="text-[11px] font-mono text-slate-400">${v.protocol}</span>
@@ -2319,7 +2444,7 @@
 
     // ==================== EXPORT DIAGNOSTIC REPORT ====================
     function exportDiagnosticReport() {
-      const veh = getActiveVehicle();
+      const veh = getActiveVehicle() || { make: 'Veículo', model: 'OBD2', year: new Date().getFullYear(), vin: 'Não informado', protocol: 'Automático' };
       const dtcs = state.ecus.flatMap((e) =>
         e.dtcs.map((c) => {
           const info = DTC_CATALOG[c] || { title: 'Falha Genérica', action: '' };
@@ -2389,6 +2514,8 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.goto));
       });
       document.getElementById('sidebarVehicleBtn').addEventListener('click', () => switchTab('garage'));
+      document.getElementById('mobileGarageBtn').addEventListener('click', () => switchTab('garage'));
+      document.getElementById('homeGarageBtn').addEventListener('click', () => switchTab('garage'));
 
       // Connection triggers
       document.getElementById('headerConnBtn').addEventListener('click', () => openConnModal('ble'));
@@ -2452,9 +2579,10 @@
       });
 
       document.getElementById('injectFaultBtn').addEventListener('click', () => {
+        if (state.ecus.length === 0) state.ecus = JSON.parse(JSON.stringify(INITIAL_ECUS));
         const pool = ['P0300', 'B1016', 'U0100', 'P0171'];
         const pick = pool[Math.floor(Math.random() * pool.length)];
-        const targetEcu = pick.startsWith('B') ? state.ecus.find((e) => e.id === 'BCM') : state.ecus[0];
+        const targetEcu = (pick.startsWith('B') ? state.ecus.find((e) => e.id === 'BCM') : state.ecus[0]) || state.ecus[0];
         if (!targetEcu.dtcs.includes(pick)) {
           targetEcu.dtcs.push(pick);
           targetEcu.status = 'fault';
@@ -2543,8 +2671,9 @@
       });
       document.getElementById('backupCodingBtn').addEventListener('click', () => {
         const ts = new Date().toLocaleTimeString('pt-BR');
+        const veh = getActiveVehicle();
         state.codingBackupTime = ts;
-        document.getElementById('codingBackupText').textContent = `Backup da codificação original salvo às ${ts} para ${getActiveVehicle().make} ${getActiveVehicle().model}.`;
+        document.getElementById('codingBackupText').textContent = `Backup da codificação original salvo às ${ts}${veh ? ` para ${veh.make} ${veh.model}` : ''}.`;
         showToast('Backup da codificação original salvo com sucesso!', 'success');
       });
       document.getElementById('restoreCodingBtn').addEventListener('click', () => {
@@ -2584,13 +2713,27 @@
 
       // Garage delegation & modal
       document.getElementById('garageGrid').addEventListener('click', (e) => {
-        const btn = e.target.closest('.select-veh-btn');
-        if (btn) {
-          state.activeVehicleId = btn.dataset.selectVeh;
+        const selBtn = e.target.closest('.select-veh-btn');
+        if (selBtn) {
+          state.activeVehicleId = selBtn.dataset.selectVeh;
           saveGarage();
           renderGarage();
           renderCodingMods();
-          showToast(`Veículo ativo alterado para ${getActiveVehicle().make} ${getActiveVehicle().model}.`, 'success');
+          const v = getActiveVehicle();
+          if (v) showToast(`Veículo ativo alterado para ${v.make} ${v.model}.`, 'success');
+          return;
+        }
+        const delBtn = e.target.closest('.delete-veh-btn');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteVeh;
+          state.vehicles = state.vehicles.filter((v) => v.id !== id);
+          if (state.activeVehicleId === id) {
+            state.activeVehicleId = state.vehicles[0] ? state.vehicles[0].id : null;
+          }
+          saveGarage();
+          renderGarage();
+          renderCodingMods();
+          showToast('Veículo removido da garagem.', 'info');
         }
       });
       document.getElementById('openAddVehicleBtn').addEventListener('click', () => document.getElementById('addVehicleModal').classList.remove('hidden'));
